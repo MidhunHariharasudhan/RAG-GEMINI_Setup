@@ -7,9 +7,13 @@ pypdf – extract text from PDFs
 python-dotenv – load your API key from .env
 
 2)API 
-AIzaSyBIWYGrhlFOAqXHC0YPlwQj8sKcTaNW0L4
+
 
 Set up Rag
+cd RAG-Gemini
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
 
 1. Environment & Setup
 
@@ -24,6 +28,10 @@ RAG-Gemini/
  └─ metadata.npy       # metadata for chunks
 
 Installed required packages:
+
+pip install --upgrade pip
+pip install google-genai faiss-cpu numpy pypdf python-dotenv
+
 google-genai → Gemini client
 faiss-cpu → vector database
 numpy, pypdf, python-dotenv

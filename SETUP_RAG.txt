@@ -1,0 +1,61 @@
+
+1)Required Packages
+google-genai – Gemini API (embeddings + generation)
+faiss-cpu – local vector database (similarity search)
+numpy – numeric arrays for vectors
+pypdf – extract text from PDFs
+python-dotenv – load your API key from .env
+
+2)API 
+AIzaSyBIWYGrhlFOAqXHC0YPlwQj8sKcTaNW0L4
+
+Set up Rag
+
+1. Environment & Setup
+
+Created project folder with structure:
+RAG-Gemini/
+ ├─ data/              # your documents
+ ├─ .env               # stores Gemini API key
+ ├─ ingest.py          # loads & chunks docs
+ ├─ build_index.py     # embeds & builds FAISS
+ ├─ rag_query.py       # retrieval + LLM
+ └─ faiss_index.bin    # FAISS vector store
+ └─ metadata.npy       # metadata for chunks
+
+Installed required packages:
+google-genai → Gemini client
+faiss-cpu → vector database
+numpy, pypdf, python-dotenv
+
+2. Document Ingestion & Chunking
+Loaded PDFs & TXT files.
+Extracted raw text.
+Split into chunks of ~300 words with 50 overlap.
+Output: List of {id, text} chunks.
+
+3. Embeddings + Vector Store (FAISS)
+Converted each chunk into embeddings using models/text-embedding-004.
+Normalized vectors & stored in FAISS index.
+Saved faiss_index.bin (vectors) + metadata.npy (chunk info).
+
+4. Retrieval + LLM Communication
+User query → embedded.
+FAISS searches top-k relevant chunks.
+Retrieved chunks + query → combined into a prompt.
+Sent prompt to Gemini 2.5 Pro (models/gemini-2.5-pro).
+Got natural language answer from the LLM.
+
+✅ This is the step where your RAG pipeline actually talks to the LLM.
+
+🔑 Key Points
+
+Documents are not stored in Gemini → only embeddings (vectors) are in FAISS.
+LLM sees only retrieved chunks → ensures relevance & privacy.
+Pipeline flow =
+Query ➝ Embedding ➝ FAISS Search ➝ Retrieve Chunks ➝ Prompt ➝ Gemini 2.5 Pro ➝ Answer.
+You already have a working terminal-based RAG system.
+
+⚡ Next step (optional) would be Step 5: Chatbot UI (Streamlit/Gradio) so you don’t have to type queries in terminal — you’d get a nice chat interface.
+
+👉 Do you want me to take you through Step 5: Chatbot UI now, or would you prefer to first add features like citing sources in answers?
